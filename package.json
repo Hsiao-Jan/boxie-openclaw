@@ -19,7 +19,7 @@
   },
   "main": "./index.js",
   "bin": {
-    "boxie-openclaw": "./bin/boxie-openclaw.js"
+    "boxie-openclaw": "bin/boxie-openclaw.js"
   },
   "type": "commonjs",
   "openclaw": {

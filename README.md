@@ -10,15 +10,15 @@ Boxie 的 OpenClaw 侧适配包。它会把 Boxie 作为一个 OpenClaw plugin �
 安装：
 
 ```bash
-npx -y @boxie/boxie-openclaw install
+npx -y --package @boxie/boxie-openclaw boxie-openclaw install
 ```
 
 推荐接入顺序：
 
 ```bash
-npx -y @boxie/boxie-openclaw install
-boxie-openclaw configure --base-url "http://127.0.0.1:31808/api/v2/openclaw/chat" --token "<Boxie Bridge Token>"
-boxie-openclaw doctor
+npx -y --package @boxie/boxie-openclaw boxie-openclaw install
+npx -y --package @boxie/boxie-openclaw boxie-openclaw configure --base-url "http://127.0.0.1:31808/api/v2/openclaw/chat" --token "<Boxie Bridge Token>"
+npx -y --package @boxie/boxie-openclaw boxie-openclaw doctor
 ```
 
 接入成功后，推荐在 OpenClaw 里优先使用：
@@ -52,7 +52,7 @@ boxie-openclaw doctor
 示例：
 
 ```bash
-boxie-openclaw chat \
+npx -y --package @boxie/boxie-openclaw boxie-openclaw chat \
   --message "帮我安排今天晚上的任务" \
   --channel lark \
   --sender lucas
@@ -61,7 +61,7 @@ boxie-openclaw chat \
 如果你已经在 Boxie 设置页里点击了“复制接入配置”，复制出来的应该就是下面这种 `configure` 命令：
 
 ```bash
-boxie-openclaw configure \
+npx -y --package @boxie/boxie-openclaw boxie-openclaw configure \
   --base-url "http://127.0.0.1:31808/api/v2/openclaw/chat" \
   --token "<Boxie Bridge Token>"
 ```
@@ -69,8 +69,10 @@ boxie-openclaw configure \
 接入完成后，建议先跑一次：
 
 ```bash
-boxie-openclaw doctor
+npx -y --package @boxie/boxie-openclaw boxie-openclaw doctor
 ```
+
+之所以文档统一使用这类显式 `npx --package ... boxie-openclaw ...` 命令，是因为 scoped npm 包在部分环境里直接写成 `npx @boxie/boxie-openclaw ...` 可能无法稳定推断默认可执行文件；显式写法更稳，也不依赖你本地是否把脚本目录加入了 PATH。
 
 正常情况下会返回一段 JSON，告诉你：
 - Bridge 是否已启用
