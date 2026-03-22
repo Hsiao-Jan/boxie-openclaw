@@ -1,0 +1,20 @@
+{
+  "id": "boxie-openclaw",
+  "name": "Boxie OpenClaw",
+  "description": "Bridge Boxie planning requests into OpenClaw as an agent tool.",
+  "skills": [
+    "./skills"
+  ],
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "baseUrl": {
+        "type": "string"
+      },
+      "token": {
+        "type": "string"
+      }
+    }
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "name": "@boxie/boxie-openclaw",
+  "version": "0.1.0",
+  "description": "OpenClaw adapter for Boxie local bridge",
+  "keywords": [
+    "boxie",
+    "openclaw",
+    "cli",
+    "assistant",
+    "productivity"
+  ],
+  "homepage": "https://github.com/boxie-app/boxie-openclaw",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/boxie-app/boxie-openclaw.git"
+  },
+  "bugs": {
+    "url": "https://github.com/boxie-app/boxie-openclaw/issues"
+  },
+  "main": "./index.js",
+  "bin": {
+    "boxie-openclaw": "./bin/boxie-openclaw.js"
+  },
+  "type": "commonjs",
+  "openclaw": {
+    "extensions": [
+      "./index.js"
+    ],
+    "install": {
+      "npmSpec": "@boxie/boxie-openclaw",
+      "localPath": "extensions/boxie-openclaw",
+      "defaultChoice": "npm"
+    }
+  },
+  "files": [
+    "bin",
+    "index.js",
+    "openclaw.plugin.json",
+    "skills",
+    "LICENSE",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "MIT"
+}
