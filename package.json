@@ -9,13 +9,13 @@
     "assistant",
     "productivity"
   ],
-  "homepage": "https://github.com/boxie-app/boxie-openclaw",
+  "homepage": "https://github.com/Hsiao-Jan/boxie-openclaw",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/boxie-app/boxie-openclaw.git"
+    "url": "git+https://github.com/Hsiao-Jan/boxie-openclaw.git"
   },
   "bugs": {
-    "url": "https://github.com/boxie-app/boxie-openclaw/issues"
+    "url": "https://github.com/Hsiao-Jan/boxie-openclaw/issues"
   },
   "main": "./index.js",
   "bin": {
