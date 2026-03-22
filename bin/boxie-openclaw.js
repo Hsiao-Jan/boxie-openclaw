@@ -25,6 +25,10 @@ function runtimeScriptPath() {
   return path.join(runtimeRoot(), "bin", "boxie-openclaw.js");
 }
 
+function localNodeCommand(subcommand) {
+  return `node ${runtimeScriptPath()} ${subcommand}`.trim();
+}
+
 function pluginInstallRoot() {
   return path.join(os.homedir(), ".openclaw", "extensions", PLUGIN_ID);
 }
@@ -260,7 +264,7 @@ async function runInstall(argv) {
   process.stdout.write(`已写入 OpenClaw 插件配置: ${openClawConfigPath()}\n`);
   process.stdout.write(`已安装本地运行脚本: ${runtimeScriptPath()}\n`);
   process.stdout.write(`已安装 OpenClaw 插件: ${pluginInstallRoot()}\n`);
-  process.stdout.write("下一步：执行 npx -y --package @boxie/boxie-openclaw boxie-openclaw configure，填写 Boxie Bridge 地址与 Token。\n");
+  process.stdout.write(`下一步：执行 ${localNodeCommand("configure")}，填写 Boxie Bridge 地址与 Token。\n`);
 }
 
 async function runConfigure(argv) {
@@ -293,7 +297,7 @@ async function runConfigure(argv) {
   process.stdout.write(`已更新配置: ${configPath()}\n`);
   process.stdout.write(`已更新 OpenClaw 插件配置: ${openClawConfigPath()}\n`);
   process.stdout.write(`Boxie Bridge 地址: ${config.boxieBaseUrl}\n`);
-  process.stdout.write("建议下一步执行: npx -y --package @boxie/boxie-openclaw boxie-openclaw doctor\n");
+  process.stdout.write(`建议下一步执行: ${localNodeCommand("doctor")}\n`);
 }
 
 function defaultSessionId(channel, sender) {
@@ -315,7 +319,7 @@ async function runChat(argv) {
     process.exit(1);
   }
   if (!config.boxieBaseUrl || !config.boxieToken) {
-    process.stderr.write("未找到 Boxie 配置，请先执行: npx -y --package @boxie/boxie-openclaw boxie-openclaw install，然后执行 npx -y --package @boxie/boxie-openclaw boxie-openclaw configure\n");
+    process.stderr.write(`未找到 Boxie 配置，请先执行: npx -y --package @boxie/boxie-openclaw boxie-openclaw install，然后执行 ${localNodeCommand("configure")}\n`);
     process.exit(1);
   }
   validateTokenOrExit(config.boxieToken);
@@ -365,7 +369,7 @@ async function runChat(argv) {
 async function runDoctor() {
   const config = loadConfig();
   if (!config.boxieBaseUrl || !config.boxieToken) {
-    process.stderr.write("尚未完成 Boxie 配置，请先执行 npx -y --package @boxie/boxie-openclaw boxie-openclaw configure。\n");
+    process.stderr.write(`尚未完成 Boxie 配置，请先执行 ${localNodeCommand("configure")}。\n`);
     process.exit(1);
   }
   validateTokenOrExit(config.boxieToken);

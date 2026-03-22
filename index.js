@@ -9,7 +9,7 @@ async function callBoxieBridge(config, params) {
       content: [
         {
           type: "text",
-          text: "Boxie OpenClaw 尚未完成配置，请先执行 boxie-openclaw configure。",
+          text: "Boxie OpenClaw 尚未完成配置，请先执行本地脚本 configure。",
         },
       ],
       details: { configured: false },

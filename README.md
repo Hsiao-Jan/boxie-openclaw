@@ -17,8 +17,8 @@ npx -y --package @boxie/boxie-openclaw boxie-openclaw install
 
 ```bash
 npx -y --package @boxie/boxie-openclaw boxie-openclaw install
-npx -y --package @boxie/boxie-openclaw boxie-openclaw configure --base-url "http://127.0.0.1:31808/api/v2/openclaw/chat" --token "<Boxie Bridge Token>"
-npx -y --package @boxie/boxie-openclaw boxie-openclaw doctor
+node ~/.openclaw/boxie-openclaw/bin/boxie-openclaw.js configure --base-url "http://127.0.0.1:31808/api/v2/openclaw/chat" --token "<Boxie Bridge Token>"
+node ~/.openclaw/boxie-openclaw/bin/boxie-openclaw.js doctor
 ```
 
 接入成功后，推荐在 OpenClaw 里优先使用：
@@ -52,7 +52,7 @@ npx -y --package @boxie/boxie-openclaw boxie-openclaw doctor
 示例：
 
 ```bash
-npx -y --package @boxie/boxie-openclaw boxie-openclaw chat \
+node ~/.openclaw/boxie-openclaw/bin/boxie-openclaw.js chat \
   --message "帮我安排今天晚上的任务" \
   --channel lark \
   --sender lucas
@@ -61,7 +61,7 @@ npx -y --package @boxie/boxie-openclaw boxie-openclaw chat \
 如果你已经在 Boxie 设置页里点击了“复制接入配置”，复制出来的应该就是下面这种 `configure` 命令：
 
 ```bash
-npx -y --package @boxie/boxie-openclaw boxie-openclaw configure \
+node ~/.openclaw/boxie-openclaw/bin/boxie-openclaw.js configure \
   --base-url "http://127.0.0.1:31808/api/v2/openclaw/chat" \
   --token "<Boxie Bridge Token>"
 ```
@@ -69,10 +69,14 @@ npx -y --package @boxie/boxie-openclaw boxie-openclaw configure \
 接入完成后，建议先跑一次：
 
 ```bash
-npx -y --package @boxie/boxie-openclaw boxie-openclaw doctor
+node ~/.openclaw/boxie-openclaw/bin/boxie-openclaw.js doctor
 ```
 
-之所以文档统一使用这类显式 `npx --package ... boxie-openclaw ...` 命令，是因为 scoped npm 包在部分环境里直接写成 `npx @boxie/boxie-openclaw ...` 可能无法稳定推断默认可执行文件；显式写法更稳，也不依赖你本地是否把脚本目录加入了 PATH。
+说明：
+
+- 安装阶段仍然推荐使用 `npx`，因为这是第一次把脚本和 plugin 写入本地。
+- 安装完成后，推荐统一调用 `node ~/.openclaw/boxie-openclaw/bin/boxie-openclaw.js ...`。
+- 这样可以避免 scoped npm 包在部分环境里出现命令解析不稳定的问题，也不依赖你本地是否把脚本目录加入了 PATH。
 
 正常情况下会返回一段 JSON，告诉你：
 - Bridge 是否已启用
